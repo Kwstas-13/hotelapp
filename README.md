@@ -68,3 +68,99 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+
+# 🏨 HotelApp - Hotel Reservation System
+
+Εφαρμογή κρατήσεων ξενοδοχείου φτιαγμένη στο πλαίσιο του **Coding Factory 10** του Οικονομικού Πανεπιστημίου Αθηνών.
+
+## 📋 Περιγραφή
+
+Η εφαρμογή επιτρέπει στους χρήστες να αναζητούν και να κάνουν κρατήσεις δωματίων ξενοδοχείου. Οι διαχειριστές μπορούν να διαχειρίζονται τα δωμάτια και τις κρατήσεις.
+
+## 🛠️ Τεχνολογίες
+
+### Backend
+- Java 21 + Spring Boot 3.5
+- Spring Security + JWT Authentication
+- Spring Data JPA + Hibernate
+- MySQL 8
+- Swagger/OpenAPI 3.0
+
+### Frontend
+- React.js 18
+- Axios
+- React Router DOM
+
+### Εργαλεία
+- Docker (MySQL container)
+- Maven
+- Git
+
+## ⚙️ Οδηγίες Εκκίνησης
+
+### Προαπαιτούμενα
+- Java 21
+- Node.js 18+
+- Docker Desktop
+- Git
+
+### Βήμα 1: Εκκίνηση Βάσης Δεδομένων
+```bash
+docker run --name hotelapp-mysql \
+  -e MYSQL_ROOT_PASSWORD=root \
+  -e MYSQL_DATABASE=hotelapp_db \
+  -p 3307:3306 -d mysql:8
+```
+
+### Βήμα 2: Εκκίνηση Backend
+```bash
+cd hotelapp
+./mvnw spring-boot:run
+```
+Το backend τρέχει στο: **http://localhost:8080**
+
+### Βήμα 3: Εκκίνηση Frontend
+```bash
+cd frontend
+npm install
+npm start
+```
+Το frontend τρέχει στο: **http://localhost:3000**
+
+## 📖 API Documentation
+Swagger UI: **http://localhost:8080/swagger-ui/index.html**
+
+## 👥 Roles & Λειτουργίες
+
+### 👤 Customer
+- Εγγραφή / Σύνδεση
+- Προβολή διαθέσιμων δωματίων
+- Κράτηση δωματίου με ημερομηνίες
+- Ακύρωση κράτησης
+
+### 🔧 Admin
+- Προσθήκη / Διαγραφή δωματίων
+- Προβολή όλων των κρατήσεων
+- Διαχείριση χρηστών
+
+## 🏗️ Αρχιτεκτονική
+
+hotelapp/ ← Spring Boot Backend
+├── controller/ ← REST API endpoints
+├── service/ ← Business logic
+├── repository/ ← Database layer
+├── model/ ← Domain entities
+├── dto/ ← Data Transfer Objects
+└── security/ ← JWT Authentication
+
+frontend/ ← React Frontend
+├── pages/ ← Login, Register, Rooms, Booking, Admin
+└── services/ ← API calls
+
+## 🔐 Test Credentials
+
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@hotelapp.com | admin123 |
+| Customer | kostas2@test.com | 123456 |
